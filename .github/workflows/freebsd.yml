@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [ "main" ]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 permissions:
   checks: write
   pull-requests: write
@@ -47,19 +51,19 @@ jobs:
           meson test --print-errorlogs --timeout-multiplier=2
 
     - name: Sync ccache from VM
-      if: always()
+      if: always() && !cancelled()
       run: |
         mkdir -p .ccache
         rsync -a --delete freebsd:~/work/qemu/qemu/.ccache/ .ccache/ || true
 
     - name: Get test results
-      if: always()
+      if: always() && !cancelled()
       run: |
         scp freebsd:~/work/qemu/qemu/build/meson-logs/testlog.junit.xml qemu-test-results.xml || true
 
     - name: Publish Test Results
       uses: EnricoMi/publish-unit-test-result-action@v2
-      if: always()
+      if: always() && !cancelled()
       with:
         files: "*-test-results.xml"
         action_fail_on_inconclusive: 'true'
