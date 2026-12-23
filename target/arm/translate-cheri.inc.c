@@ -1825,9 +1825,10 @@ TRANS_F(SC)
             gen_cap_get_base(ctx, a->Cd, base);
             tcg_gen_add_i64(new_cursor, new_cursor, base);
             tcg_temp_free_i64(base);
+            gen_cap_set_cursor_fast(ctx, a->Cd, new_cursor);
+        } else {
+            gen_cap_set_cursor(ctx, a->Cd, new_cursor, false);
         }
-
-        gen_cap_set_cursor(ctx, a->Cd, new_cursor, false);
     }
 
     gen_reg_modified_cap(ctx, a->Cd);
