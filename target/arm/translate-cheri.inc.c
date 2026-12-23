@@ -863,7 +863,11 @@ static bool cvt_impl_ptr_to_cap(DisasContext *ctx, uint32_t cd, uint32_t cn,
     }
 
     // Set cursor
-    gen_cap_set_cursor(ctx, cd, new_cursor, false);
+    if (base_off) {
+        gen_cap_set_cursor_fast(ctx, cd, new_cursor);
+    } else {
+        gen_cap_set_cursor(ctx, cd, new_cursor, false);
+    }
 
     if (zero_is_null) {
         TCGLabel *l2 = gen_new_label();
