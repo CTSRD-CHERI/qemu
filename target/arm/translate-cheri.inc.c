@@ -1472,9 +1472,9 @@ TRANS_F(SEAL)
 
     target_ulong types[] = {0, CAP_OTYPE_SENTRY, CAP_OTYPE_LOAD_PAIR_BRANCH,
                             CAP_OTYPE_LOAD_BRANCH};
-    gen_move_cap_gp_gp(ctx, a->Cd, a->Cn);
-    gen_cap_set_type_const(ctx, a->Cd, types[a->form], true);
-    gen_reg_modified_cap(ctx, a->Cd);
+    gen_move_cap_gp_gp(ctx, AS_ZERO(a->Cd), AS_ZERO(a->Cn));
+    gen_cap_set_type_const(ctx, AS_ZERO(a->Cd), types[a->form], true);
+    gen_reg_modified_cap(ctx, AS_ZERO(a->Cd));
     return true;
 }
 
